@@ -1,0 +1,56 @@
+.env
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+*.so
+
+# Data
+data/raw/
+data/processed/
+data/chroma_db/
+
+# Models
+models/*.pkl
+models/*.joblib
+models/*.json
+
+# MLflow
+mlruns/
+mlartifacts/
+
+# Reports
+reports/*.html
+reports/*.json
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Personal implementation docs (not for public repo)
+generate_implementation_doc.py
+implementation_plan.docx
+
+# Feature store
+data/feature_store/

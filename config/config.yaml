@@ -1,0 +1,86 @@
+project:
+  name: fraud-detection-platform
+  version: "1.0.0"
+
+paths:
+  raw_data: data/raw/creditcard.csv
+  processed_data: data/processed/
+  feature_store: data/feature_store/features.db
+  models_dir: models/
+  reports_dir: reports/
+  mlflow_uri: mlruns/
+
+data:
+  fraud_rate: 0.0172
+  n_synthetic_rows: 284807
+  test_size: 0.2
+  val_size: 0.1
+  random_state: 42
+
+features:
+  time_windows: [1, 6, 24, 168]        # hours for rolling aggregations
+  amount_bins: [0, 10, 50, 200, 1000, 999999]
+  amount_labels: [micro, small, medium, large, very_large]
+  high_risk_hours: [0, 1, 2, 3, 4, 5]  # midnight to 5am
+  high_risk_merchant_categories: [online_gambling, crypto, wire_transfer]
+
+models:
+  logistic_regression:
+    C: 0.1
+    max_iter: 1000
+    solver: lbfgs
+    random_state: 42
+  random_forest:
+    n_estimators: 200
+    max_depth: 10
+    min_samples_leaf: 4
+    random_state: 42
+  xgboost:
+    n_estimators: 300
+    max_depth: 6
+    learning_rate: 0.05
+    subsample: 0.8
+    colsample_bytree: 0.8
+    random_state: 42
+  gradient_boosting:
+    n_estimators: 200
+    max_depth: 5
+    learning_rate: 0.05
+    subsample: 0.8
+    random_state: 42
+
+imbalance:
+  smote_k_neighbors: 5
+  undersample_ratio: 0.1
+  class_weight: balanced
+
+evaluation:
+  cv_folds: 5
+  decision_threshold: 0.5
+  optimize_threshold_for: f1   # f1, recall, precision
+
+monitoring:
+  drift_threshold: 0.1
+  performance_drop_threshold: 0.05
+  reference_window_days: 7
+  current_window_days: 1
+
+api:
+  host: 0.0.0.0
+  port: 8000
+  workers: 2
+
+streaming:
+  kafka_bootstrap_servers: localhost:9092
+  transactions_topic: fraud_transactions
+  alerts_topic: fraud_alerts
+  consumer_group: fraud_detection_group
+  transactions_per_second: 50
+
+genai:
+  model: llama3-70b-8192
+  embedding_model: all-MiniLM-L6-v2
+  chroma_collection: fraud_knowledge_base
+  chroma_persist_dir: data/chroma_db
+  top_k_retrieval: 5
+  max_tokens: 1024
